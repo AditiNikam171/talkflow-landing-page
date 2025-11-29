@@ -1,0 +1,118 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+html, body {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  background-color: var(--vscode-editor-background);
+  color: var(--vscode-editor-foreground);
+}
+
+body img {
+  max-width: none;
+  max-height: none;
+}
+
+.container:focus {
+  outline: none !important;
+}
+
+.container {
+  padding: 5px 0 0 10px;
+  box-sizing: border-box;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.container.image {
+  padding: 0;
+  display: flex;
+  box-sizing: border-box;
+}
+
+.container.image img {
+  padding: 0;
+  background-position: 0 0, 8px 8px;
+  background-size: 16px 16px;
+  border: 1px solid var(--vscode-imagePreview-border);
+}
+
+.container.image img {
+  background-image:
+    linear-gradient(45deg, rgba(0, 0, 0, 0.05) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, 0.05) 75%, rgba(0, 0, 0, 0.05)),
+    linear-gradient(45deg, rgba(0, 0, 0, 0.05) 25%, transparent 25%, transparent 75%, rgba(0, 0, 0, 0.05) 75%, rgba(0, 0, 0, 0.05));
+}
+
+.vscode-dark.container.image img {
+  background-image:
+    linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.05) 75%, rgba(255, 255, 255, 0.05)),
+    linear-gradient(45deg, rgba(255, 255, 255, 0.05) 25%, transparent 25%, transparent 75%, rgba(255, 255, 255, 0.05) 75%, rgba(255, 255, 255, 0.05));
+}
+
+.container img.pixelated {
+  image-rendering: pixelated;
+}
+
+.container img.scale-to-fit {
+  max-width: calc(100% - 20px);
+  max-height: calc(100% - 20px);
+  object-fit: contain;
+}
+
+.container img {
+  margin: auto;
+}
+
+.container.ready.zoom-in {
+  cursor: zoom-in;
+}
+
+.container.ready.zoom-out {
+  cursor: zoom-out;
+}
+
+.container .embedded-link,
+.container .embedded-link:hover {
+  cursor: pointer;
+  text-decoration: underline;
+  margin-left: 5px;
+}
+
+.container.loading,
+.container.error {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.loading-indicator {
+  width: 30px;
+  height: 30px;
+  background-image: url('/chat-static/v3/editor/loading.svg');
+  background-size: cover;
+}
+
+.loading-indicator,
+.image-load-error {
+  display: none;
+}
+
+.loading .loading-indicator,
+.error .image-load-error {
+  display: block;
+}
+
+.image-load-error {
+  margin: 1em;
+}
+
+.vscode-dark .loading-indicator {
+  background-image: url('/chat-static/v3/editor/loading-dark.svg');
+}
+
+.vscode-high-contrast .loading-indicator {
+  background-image: url('/chat-static/v3/editor/loading-hc.svg');
+}

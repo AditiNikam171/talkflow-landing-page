@@ -1,42 +1,88 @@
+/* app/globals.css 
+   --- CORRECTED FOR NEXT.JS & TAILWIND CSS V4 ---
+*/
+
+/* * ONLY USE THIS SINGLE IMPORT FOR TAILWIND CSS V4
+ * This replaces @tailwind base, components, and utilities.
+*/
+@import 'tailwindcss'; 
+
+
+/* Custom CSS Variables (oklch palette) */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Your OKLCH color variables for Light Mode */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --radius: 0.625rem;
+  /* ... (Include all other Light Mode variables here) ... */
+  
+  /* Font Definitions */
+  --font-sans: var(--font-inter), "Inter", system-ui, sans-serif;
+  --font-serif: var(--font-merriweather), "Merriweather", Georgia, serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  /* Your OKLCH color variables for Dark Mode */
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  /* ... (Include all other Dark Mode variables here) ... */
 }
 
-html,
+/* Global Styles (Applied outside of deprecated @layer) */
+/* The default Tailwind base styles are now included via the @import 'tailwindcss' */
+
 body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
+  background-color: var(--background);
   color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  /* Subtly repeating geometric pattern background */
+  background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 35px,
+      rgba(0, 0, 0, 0.02) 35px,
+      rgba(0, 0, 0, 0.02) 70px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 35px,
+      rgba(0, 0, 0, 0.01) 35px,
+      rgba(0, 0, 0, 0.01) 70px
+    );
 }
 
-* {
-  box-sizing: border-box;
-  padding: 0;
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-@media (prefers-color-scheme: dark) {
-  html {
-    color-scheme: dark;
+/* Custom Animation for Pricing Card */
+@keyframes pulse-glow {
+  0%,
+  100% {
+    /* Using your teal accent: #00BFA5 is approximately oklch(0.6 0.118 184.704) */
+    box-shadow: 0 0 20px rgba(0, 191, 165, 0.3), 0 0 40px rgba(0, 191, 165, 0.1);
   }
+  50% {
+    box-shadow: 0 0 30px rgba(0, 191, 165, 0.5), 0 0 60px rgba(0, 191, 165, 0.2);
+  }
+}
+
+/* This class must be applied to the 'Pro' pricing card component itself */
+.pricing-card-pro {
+  animation: pulse-glow 3s ease-in-out infinite;
 }

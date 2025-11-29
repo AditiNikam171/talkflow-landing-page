@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,307715,t=>{"use strict";class o{static{this.INSTANCE=new o}get layoutInfos(){return this._layoutInfos}constructor(){this._layoutInfos=[]}registerKeyboardLayout(t){this._layoutInfos.push(t)}}t.s(["KeyboardLayoutContribution",()=>o])}]);
